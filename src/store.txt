@@ -1,0 +1,39 @@
+        <h2>Messages</h2>
+
+        {/* Search */}
+        <input type="text" 
+        placeholder="Search messages...."
+        value={search}
+        onChange={(e)=> setSearch(e.target.value)}
+        style={{marginBottom: "1rem", padding: "0,5rem", width: "100%"}}
+        />
+
+        {/* Messages */}
+        <ul>
+            {messages.filter((m)=> m.text.toLowerCase().includes(search.toLowerCase()))
+            .map((m)=> (
+                <li key={m.id} onClick={()=> setMessages(messages
+              .map((msg)=> msg.id === m.id ? {...msg, read: true} : msg))}
+              style={{cursor: "pointer", fontWeight: m.read ? "normal" : "bold"}}
+              >
+                <strong>{m.from}:</strong> {m.text}
+                <button
+                onClick={(e)=> {e.stopPropagation();
+                    setMessages(messages.filter((x)=>x.id !== m.id));
+                }}
+                style={{marginLeft: "1rem", color: "red", fontSize: "10px"}}
+                >*</button>
+              </li>
+            ))
+            }
+        </ul>
+
+        {/* message input */}
+        <div style={{marginTop: "1rem"}}>
+            <input
+            value={newMsg}
+            onChange={(e)=> setNewMsg(e.target.value)}
+            placeholder="Type a message...."
+             />
+             <button onClick={sendMessage}>Send</button>
+        </div>
